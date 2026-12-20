@@ -263,6 +263,9 @@ MODULE_DESCRIPTION("Android KernelSU");
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 13, 0)
 MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");
 MODULE_IMPORT_NS("ANDROID_GKI_VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");
+// LineageOS for PCs: the kernel exports the internals this module calls in the KERNELSU namespace
+// (device/pc/pc_x86_64 kernel/patches), so a signed kernelsu.ko loads with finit_module.
+MODULE_IMPORT_NS("KERNELSU");
 #else
 MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
 #endif
